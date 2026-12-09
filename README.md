@@ -27,6 +27,11 @@ CELLULAR AUTOMATION -> VISUALIZATION, with the main function wrapping all four o
 3.2 Signal Processing
 Describe your signal acquisition and processing pipeline.
 
+The input signal for my project is simulated sunlight. I generated this signal using a sinusoidal function to imitate a repeating day-night cycle lasting 60 seconds.
+I calculate elapsed time using Python’s monotonic clock and a modulo operator to repeat the day-night cycle. I generated the faux sunlight signal using the following equation: sunlight = max(0, math.sin(2 * math.pi * phase)). For 'nighttime', I removed the negative portion of the sinusoidal function to represent the absence of sunlight. To imitate natural sunlight, I added Gaussian noise to the simulated sunlight signal. The result is clipped between 0 and 1, which represents sunlight intensity from 0% to 100%.
+
+The sig_processor uses a moving-average filter to reduce fluctuations in the input signal and a deque to store the 10 most recent sunlight samples and calculate their average. This creates a finite impulse response (FIR) low-pass filter that prevents the cells from changing too quickly; however, it also introduces a slight delay.
+
 3.3 Cellular Automata
 Explain your cellular automata algorithm and implementation.
 
