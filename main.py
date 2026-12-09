@@ -89,14 +89,14 @@ class flower_power: #basiclly use npumy to create the required cellular automata
             centre-1:centre+2
         ] = 1
 #%%
-    def count_neighbours(self): #calculates the living (growing or blooming) neighbors of each cell in the grid
+    def count_neighbors(self): #calculates the living (growing or blooming) neighbors of each cell in the grid
 
         living = (
             (self.grid == 1) | #finds living cells, true is equal to  for growing and 2 for blooing
             (self.grid == 2)
         ).astype(int)
 
-        neighbours = np.zeros_like(living) #creates an arrau of zeros to store the living neighbors 
+        neighbors = np.zeros_like(living) #creates an arrau of zeros to store the living neighbors 
 
         for dy in [-1, 0, 1]: #examines all 8 cells surrounding each cell, excluding (0,0) which is the main cell
             for dx in [-1, 0, 1]:
@@ -104,16 +104,16 @@ class flower_power: #basiclly use npumy to create the required cellular automata
                 if dx == 0 and dy == 0:
                     continue
 
-                neighbours += np.roll( #shifts the array in the x and y direction to count the totsl number of living cells
+                neighbors += np.roll( #shifts the array in the x and y direction to count the totsl number of living cells
                     np.roll(living, dy, axis=0),
                     dx, axis=1
                 )
 
-        return neighbours
+        return neighbors
 #%%
     def update(self, light):
 
-        neighbours = self.count_neighbours()
+        neighbors = self.count_neighbors()
         new_grid = self.grid.copy()
 
         random_values = np.random.random(
@@ -127,9 +127,9 @@ class flower_power: #basiclly use npumy to create the required cellular automata
 
         growth = (
             (self.grid == 0) &
-            (neighbours >= 1) &
-            #(neighbours <= 3) & ////prevnts empty cells from growing if they are too crowded 
-            (neighbours <= 8) &
+            (neighbors >= 1) &
+            #(neighbors <= 3) & ////prevnts empty cells from growing if they are too crowded 
+            (neighbors <= 8) &
             (light > 0.4) &
             (self.radius < self.size * 0.42) &
             (random_values < growth_probability)
@@ -210,7 +210,7 @@ class visualizer:#uses pygame and RPG color mapping to create a flower represena
 
         pixels = self.colors[grid].copy()
 
-        # Calculate distance from the flower centre
+        #calculate distance from the flower center
         y, x = np.indices(grid.shape)
         centre = self.size // 2
 
@@ -218,15 +218,15 @@ class visualizer:#uses pygame and RPG color mapping to create a flower represena
             (x - centre)**2 + (y - centre)**2
         )
 
-        # Normalise distance
+        #Normalise the distance
         distance = np.clip(
             radius / (self.size * 0.42), 0, 1
         )
 
-        # Identify blooming cells
+        #Identify blooming cells
         blooming = grid == 2
 
-        # Petal colour gradient
+        #Petal color gradient
         inner_color = np.array([185, 45, 110]) #changing colors to be a pink grdiant
         outer_color = np.array([255, 210, 235])
 
