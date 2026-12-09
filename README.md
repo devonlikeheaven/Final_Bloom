@@ -20,6 +20,10 @@ After creating a tangible blooming flower for my soft robotics class, I was insp
 3.1 System Architecture
 Describe the system architecture and how its components interact.
 
+I programmed the project in Python using NumPy and Pygame. My program consisted of four classes, each responsible
+for a different part of the simulation. The program architecture has this sequence: SIMULATED SUNLIGHT -> SIGNAL PROCESSING -> 
+CELLULAR AUTOMATION -> VISUALIZATION, with the main function wrapping all four of these classes into a continuous loop that updates the simulation. 
+
 3.2 Signal Processing
 Describe your signal acquisition and processing pipeline.
 
