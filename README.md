@@ -13,8 +13,7 @@ How can digitally simulated sunlight be used as an input signal, and then proces
 2. Background
 Discuss the research and references that informed your project.
 
-After creating a tangible blooming flower for my soft robotics class, I was inspired to create a digital one. When I first started creating this project, I begin searching for similar projects that have already been completed. I found two projects on GitHub that were similar, Studying Growth by GreyDanus and Cellular Automata by NicolasPP.
-
+After creating a tangible blooming flower for my soft robotics class, I was inspired to create a digital one. When I first started creating this project, I begin searching for similar projects that have already been completed. I found two projects on GitHub that were similar, Studying Growth by GreyDanus and Cellular Automata by NicolasPP. Going through these projects helped me decided how to create cellular automation with the number of states I wanted and how to form the petal shapes. I decided on using simulated sunlight to mimic the photosynthesis process plants naturally undergo.
 
 
 3. Implementation
@@ -61,3 +60,5 @@ Reflect on your outcomes, challenges, limitations, and potential future developm
 7. References
 https://github.com/greydanus/studying_growth
 https://github.com/NicolasPP/Cellular-Automata
+https://numpy.org/doc/
+https://www.pygame.org/docs/
