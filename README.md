@@ -13,10 +13,9 @@ How can digitally simulated sunlight be used as an input signal, and then proces
 2. Background
 Discuss the research and references that informed your project.
 
-When I first started creating this project, I begin searching for similar projects that have already been completed.
+After creating a tangible blooming flower for my soft robotics class, I was inspired to create a digital one. When I first started creating this project, I begin searching for similar projects that have already been completed. I found two projects on GitHub that were similar, Studying Growth by GreyDanus and Cellular Automata by NicolasPP.
 
 
-After creating a tangible blooming flower for my soft robotics class, I was inspired to create a digital one.
 
 3. Implementation
 3.1 System Architecture
@@ -36,8 +35,25 @@ Present your results and include a link to a video demonstration of your work.
 Demo Video: https://youtu.be/bmMfqduGFyc
 
 My project was done using
+
 Picture 1: First flower attempt without directional petal growth and color gradiation added.
 <img width="1003" height="1042" alt="image" src="https://github.com/user-attachments/assets/c8eb9b88-be33-4881-a5e9-f5d8385873d2" />
+
+Picture 2: Second flower attempt without color gradiation added.
+<img width="1252" height="1136" alt="image" src="https://github.com/user-attachments/assets/72ca5e26-d973-42a0-beb9-261046c8961e" />
+
+Picture 3: Flower in its growing state
+<img width="277" height="262" alt="Screenshot 2026-12-09 154921" src="https://github.com/user-attachments/assets/278cf116-be7a-48c1-8ede-06f07b8aa1d1" />
+
+Picture 4: Flower transitioning from growing to blooming states. 
+<img width="909" height="981" alt="image" src="https://github.com/user-attachments/assets/ce09c966-7a4e-49ed-ab06-8752729f8501" />
+
+Picture 5: Flower in full bloom state
+<img width="711" height="867" alt="image" src="https://github.com/user-attachments/assets/c648ddf2-4833-41cd-862e-3245cc5dd268" />
+
+Picture 6: Flower in Withering state
+<img width="975" height="1010" alt="image" src="https://github.com/user-attachments/assets/d5ae8922-c062-4c45-a4dc-179e691360ab" />
+
 
 6. Reflection
 Reflect on your outcomes, challenges, limitations, and potential future developments.
