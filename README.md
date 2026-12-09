@@ -35,6 +35,22 @@ The sig_processor uses a moving-average filter to reduce fluctuations in the inp
 3.3 Cellular Automata
 Explain your cellular automata algorithm and implementation.
 
+The simulation begins with a small cluster of living cells at the center of the grid, representing the flower's seed.
+For my cellular automaton, I used a Moore neighborhood, in which each cell interacts with its eight surrounding neighbors, including horizontal, vertical, and diagonal neighbors.
+Although Conway’s Game of Life also utilizes a Moore neighborhood, I chose not to follow Conway’s traditional rules of birth, survival, and death. Instead, I developed a custom set of rules that incorporates four cellular states, simulated sunlight intensity, cellular age, and probability. This allowed me to simulate the different stages of a flower’s life cycle rather than limiting cells to binary living/dead states.
+By using Moore's neighborhood, the flower can grow diagonally, horizontally, and vertically- creating a much more organic result.
+The count_neighbours() method identifies living cells and counts the number of living neighbors surrounding each cell.
+NumPy’s roll() function shifts the array in eight directions, allowing the neighboring cells to be counted efficiently.
+The cellular automaton uses the processed sunlight signal, the number of living neighbors, each cell's age, and randomly generated probabilities to determine its next state.
+The main rules are:
+Growing: Empty cells can become growing cells when they are adjacent to living cells, and sufficient sunlight is available.
+Blooming: Growing cells can transition into blooming cells after reaching a certain age and receiving sufficient sunlight.
+Withering: Living cells have a probability of withering when sunlight intensity becomes low.
+Decaying: Withering cells return to an empty state after a specified period.
+A single living cell is left at the center of the grid, so the flower can regenerate if given sunlight. 
+To keep track of which cells remained unchanged, I used a separate age array.When a cell changes state, its age is reset.
+Initially, the flower grew outward without a distinct petal structure. By adding a directional growth equation using polar coordinates and a cosine function (self.growth_field = (0.5 + 0.5 * np.cos(self.petals * self.angle)) ** 2), I was able to manipulate the flower to grow in 5 directions, creating 5 petals. The directional growth equation also influences where new cells appear. A radial limit stops the flower from growing forever. Adding randomness creates a more natural-looking flower, rather than perfect radial symmetry. 
+
 3.4 Interface Design
 Explain how the input signal influences the simulation.
 
