@@ -54,6 +54,13 @@ Initially, the flower grew outward without a distinct petal structure. By adding
 3.4 Interface Design
 Explain how the input signal influences the simulation.
 
+Pygame is used to visualize the cellular automaton in real time. The visualizer class converts the numerical states of the cells into RGB colors.
+I selected green to represent growth, pink (my favorite color) to represent blooming, and a dark grey-pink to represent withering. A dark purple background represents empty cells.
+I added a radial color gradient to the blooming cells for (once again) a more organic, natural appearance. Cells closer to the center of the flower are darker pink, while cells farther from the center are lighter pink, with a yellow center.
+The interface displays the processed sunlight intensity as a percentage and a horizontal bar graph. 
+As sunlight increases, the flower begins growing and eventually blooms. As sunlight decreases, the flower begins to wither and decay. When sunlight returns, the flower can regenerate.
+The user can also press R to reset the flower or ESC to exit the simulation.
+
 4. Results
 Present your results and include a link to a video demonstration of your work.
 Demo Video: https://youtu.be/bmMfqduGFyc
