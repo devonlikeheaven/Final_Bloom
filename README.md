@@ -1,7 +1,7 @@
-Final Bloom-------------------------------------------------------------------------------------------------------------------------------------------------------
+Final Bloom-----------------------------------------------------------------------------------------------------------------------------------------------
 A digital flower that responds to simulated light.
 
-1. Introduction---------------------------------------------------------------------------------------------------------------------------------------------------
+1. Introduction--------------------------------------------------------------------------------------------------------------------------------------------
 
 My project is a virtual flower that responds to simulated sunlight by growing, blooming, withering, and decaying. One of the objectives of this project was to 
 create organic looking patterns by utilizing cellular automation and creating an environment that responds to a signal with rules in Python. My signal is continuously
@@ -9,12 +9,13 @@ generated sunlight whose intensity affects a flower simulation. Another objectiv
 
 How can digitally simulated sunlight be used as an input signal, and then processed with cellular automation to produce a responsive growing flower?
 
-2. Background-----------------------------------------------------------------------------------------------------------------------------------------------------
+2. Background------------------------------------------------------------------------------------------------------------------------------------------------
 
 After creating a tangible blooming flower for my soft robotics class, I was inspired to create a digital one. When I first started creating this project, I begin searching for similar projects that have already been completed. I found two projects on GitHub that were similar, Studying Growth by GreyDanus and Cellular Automata by NicolasPP. Going through these projects helped me decided how to create cellular automation with the number of states I wanted and how to form the petal shapes. I decided on using simulated sunlight to mimic the photosynthesis process plants naturally undergo.
 
 
-3. Implementation-------------------------------------------------------------------------------------------------------------------------------------------------
+3. Implementation---------------------------------------------------------------------------------------------------------------------------------------------
+   
 ---3.1 System Architecture
 
 I programmed the project in Python using NumPy and Pygame. My program consisted of four classes, each responsible
@@ -64,7 +65,7 @@ As sunlight increases, the flower begins growing and eventually blooms. As sunli
 The user can also press R to reset the flower or ESC to exit the simulation.
 
 
-4. Results--------------------------------------------------------------------------------------------------------------------------------------------------------
+4. Results---------------------------------------------------------------------------------------------------------------------------------------------------
 Demo Video: https://youtu.be/bmMfqduGFyc
 
 My project was done using
@@ -88,7 +89,7 @@ Picture 6: Flower in Withering state
 <img width="975" height="1010" alt="image" src="https://github.com/user-attachments/assets/d5ae8922-c062-4c45-a4dc-179e691360ab" />
 
 
-6. Reflection-----------------------------------------------------------------------------------------------------------------------------------------------------
+6. Reflection------------------------------------------------------------------------------------------------------------------------------------------------
 
 Overall, I created a digital flower that responds to simulated environmental conditions through growth, blooming, withering, and decay.
 One of the main challenges of this project was creating a recognizable flower using cellular automata. My initial implementation produced a more irregular structure because the cells had no preferred growth directions. Introducing a directional growth field allowed me to create a more defined petal structure while maintaining probabilistic cellular growth.
@@ -97,7 +98,8 @@ One limitation of this project is the simulated sunlight; I partially compensate
 I also think adding additional inputs, such as a humidity or temperature sensor, would let me explore how this flower responds to multiple signals. 
 
 
-7. References
+7. References-------------------------------------------------------------------------------------------------------------------------------------------------
+   
 https://github.com/greydanus/studying_growth
 https://github.com/NicolasPP/Cellular-Automata
 https://numpy.org/doc/
