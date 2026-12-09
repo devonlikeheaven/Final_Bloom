@@ -1,71 +1,76 @@
-Final Bloom
+Final Bloom--------------------------------------------------------------------------------------------------------------------------------------------------------
 A digital flower that responds to simulated light.
 
-1. Introduction
-Introduce your project and its main objectives.
+1. Introduction----------------------------------------------------------------------------------------------------------------------------------------------------
+The project and its main objectives.
 
 My project is a virtual flower that responds to simulated sunlight by growing, blooming, withering, and decaying. One of the objectives of this project was to 
-create organic looking patterns by utilizing cellular automation and creating an environment that responds to a signal with rules in Python. My signal is continuously
-generated sunlight whose intensity affects a flower simulation. Another objective of this project was to show how external signals can affect digital enviroments.
+create organic looking patterns by utilizing cellular automation and creating an environment that responds to a signal with rules in Python. My signal is continuouslygenerated sunlight whose intensity affects a flower simulation. Another objective of this project was to show how external signals can affect digital enviroments.
 
 How can digitally simulated sunlight be used as an input signal, and then processed with cellular automation to produce a responsive growing flower?
 
-2. Background
-Discuss the research and references that informed your project.
+2. Background------------------------------------------------------------------------------------------------------------------------------------------------------
+The research and references that informed this project.
 
 After creating a tangible blooming flower for my soft robotics class, I was inspired to create a digital one. When I first started creating this project, I begin searching for similar projects that have already been completed. I found two projects on GitHub that were similar, Studying Growth by GreyDanus and Cellular Automata by NicolasPP. Going through these projects helped me decided how to create cellular automation with the number of states I wanted and how to form the petal shapes. I decided on using simulated sunlight to mimic the photosynthesis process plants naturally undergo.
 
 
-3. Implementation
-3.1 System Architecture
-Describe the system architecture and how its components interact.
+3. Implementation--------------------------------------------------------------------------------------------------------------------------------------------------
+---3.1 System Architecture
+The system architecture and how its components interact.
 
 I programmed the project in Python using NumPy and Pygame. My program consisted of four classes, each responsible
 for a different part of the simulation. The program architecture has this sequence: SIMULATED SUNLIGHT -> SIGNAL PROCESSING -> 
 CELLULAR AUTOMATION -> VISUALIZATION, with the main function wrapping all four of these classes into a continuous loop that updates the simulation. 
 
-3.2 Signal Processing
-Describe your signal acquisition and processing pipeline.
+---3.2 Signal Processing
+Signal acquisition and processing pipeline.
 
 The input signal for my project is simulated sunlight. I generated this signal using a sinusoidal function to imitate a repeating day-night cycle lasting 60 seconds.
+
 I calculate elapsed time using Python’s monotonic clock and a modulo operator to repeat the day-night cycle. I generated the faux sunlight signal using the following equation: sunlight = max(0, math.sin(2 * math.pi * phase)). For 'nighttime', I removed the negative portion of the sinusoidal function to represent the absence of sunlight. To imitate natural sunlight, I added Gaussian noise to the simulated sunlight signal. The result is clipped between 0 and 1, which represents sunlight intensity from 0% to 100%.
 
 The sig_processor uses a moving-average filter to reduce fluctuations in the input signal and a deque to store the 10 most recent sunlight samples and calculate their average. This creates a finite impulse response (FIR) low-pass filter that prevents the cells from changing too quickly; however, it also introduces a slight delay.
 
-3.3 Cellular Automata
-Explain your cellular automata algorithm and implementation.
+
+---3.3 Cellular Automata
+The Cellular automata algorithm and implementation.
 
 The simulation begins with a small cluster of living cells at the center of the grid, representing the flower's seed.
 For my cellular automaton, I used a Moore neighborhood, in which each cell interacts with its eight surrounding neighbors, including horizontal, vertical, and diagonal neighbors.
+
 Although Conway’s Game of Life also utilizes a Moore neighborhood, I chose not to follow Conway’s traditional rules of birth, survival, and death. Instead, I developed a custom set of rules that incorporates four cellular states, simulated sunlight intensity, cellular age, and probability. This allowed me to simulate the different stages of a flower’s life cycle rather than limiting cells to binary living/dead states.
 By using Moore's neighborhood, the flower can grow diagonally, horizontally, and vertically- creating a much more organic result.
 The count_neighbours() method identifies living cells and counts the number of living neighbors surrounding each cell.
 NumPy’s roll() function shifts the array in eight directions, allowing the neighboring cells to be counted efficiently.
 The cellular automaton uses the processed sunlight signal, the number of living neighbors, each cell's age, and randomly generated probabilities to determine its next state.
+
 The main rules are:
 Growing: Empty cells can become growing cells when they are adjacent to living cells, and sufficient sunlight is available.
 Blooming: Growing cells can transition into blooming cells after reaching a certain age and receiving sufficient sunlight.
 Withering: Living cells have a probability of withering when sunlight intensity becomes low.
 Decaying: Withering cells return to an empty state after a specified period.
+
 A single living cell is left at the center of the grid, so the flower can regenerate if given sunlight. 
 To keep track of which cells remained unchanged, I used a separate age array.When a cell changes state, its age is reset.
 Initially, the flower grew outward without a distinct petal structure. By adding a directional growth equation using polar coordinates and a cosine function (self.growth_field = (0.5 + 0.5 * np.cos(self.petals * self.angle)) ** 2), I was able to manipulate the flower to grow in 5 directions, creating 5 petals. The directional growth equation also influences where new cells appear. A radial limit stops the flower from growing forever. Adding randomness creates a more natural-looking flower, rather than perfect radial symmetry. 
 
-3.4 Interface Design
-Explain how the input signal influences the simulation.
+
+---3.4 Interface Design
+How the input signal influences the simulation.
 
 Pygame is used to visualize the cellular automaton in real time. The visualizer class converts the numerical states of the cells into RGB colors.
 I selected green to represent growth, pink (my favorite color) to represent blooming, and a dark grey-pink to represent withering. A dark purple background represents empty cells.
+
 I added a radial color gradient to the blooming cells for (once again) a more organic, natural appearance. Cells closer to the center of the flower are darker pink, while cells farther from the center are lighter pink, with a yellow center.
 The interface displays the processed sunlight intensity as a percentage and a horizontal bar graph. 
 As sunlight increases, the flower begins growing and eventually blooms. As sunlight decreases, the flower begins to wither and decay. When sunlight returns, the flower can regenerate.
+
 The user can also press R to reset the flower or ESC to exit the simulation.
 
-4. Results
-Present your results and include a link to a video demonstration of your work.
+ 
+4. Results------------------------------------------------------------------------------------------------------------------------------------------------------- Results and link to a video demonstration.
 Demo Video: https://youtu.be/bmMfqduGFyc
-
-My project was done using
 
 Picture 1: First flower attempt without directional petal growth and color gradiation added.
 <img width="1003" height="1042" alt="image" src="https://github.com/user-attachments/assets/c8eb9b88-be33-4881-a5e9-f5d8385873d2" />
